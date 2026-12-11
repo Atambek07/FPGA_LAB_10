@@ -1,0 +1,28 @@
+avr-gcc -mmcu=atmega8 -DF_CPU=1000000UL -Os -Wall -std=gnu99 -o main.elf main.c
+main.c: В функции «main»:
+main.c:24:19: предупреждение: индекс массива имеет тип «char» [-Wchar-subscripts]
+     PORTD = digits[n3];       // код цифры берём из таблицы
+                   ^
+main.c:29:19: предупреждение: индекс массива имеет тип «char» [-Wchar-subscripts]
+     PORTD = digits[n2];       // код цифры берём из таблицы
+                   ^
+main.c:34:19: предупреждение: индекс массива имеет тип «char» [-Wchar-subscripts]
+     PORTD = digits[n1];       // код цифры берём из таблицы
+                   ^
+main.c:39:19: предупреждение: индекс массива имеет тип «char» [-Wchar-subscripts]
+     PORTD = digits[n0];       // код цифры берём из таблицы
+                   ^
+avr-size --mcu=atmega8 -C main.elf
+AVR Memory Usage
+----------------
+Device: atmega8
+
+Program:     198 bytes (2.4% Full)
+(.text + .data + .bootloader)
+
+Data:         10 bytes (1.0% Full)
+(.data + .bss + .noinit)
+
+
+avr-objcopy -O ihex -R .eeprom main.elf main.hex
+> Process Exit Code: 0
